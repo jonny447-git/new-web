@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cookie Consent Demo</title>
+<title>S2oqu</title>
 
 <style>
 * {
@@ -13,77 +13,82 @@
 }
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
-    color: white;
-    height: 100vh;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: #0e0e10;
+    color: #efeff1;
     overflow: hidden;
+    height: 100vh;
 }
 
 #background {
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(circle at top left, rgba(59,130,246,.25), transparent 40%),
-        radial-gradient(circle at bottom right, rgba(168,85,247,.25), transparent 40%);
-    animation: moveGlow 8s ease-in-out infinite alternate;
-}
-
-@keyframes moveGlow {
-    from {
-        transform: scale(1);
-    }
-    to {
-        transform: scale(1.1);
-    }
+        radial-gradient(circle at top, rgba(145,70,255,.12), transparent 45%),
+        #0e0e10;
 }
 
 #cookiePopup {
     position: fixed;
     left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: min(420px, 90%);
-    padding: 30px;
-    border-radius: 20px;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(18px);
-    border: 1px solid rgba(255,255,255,0.15);
-    box-shadow: 0 20px 50px rgba(0,0,0,.45);
-    text-align: center;
+    bottom: 32px;
+    transform: translateX(-50%);
+    width: min(720px, calc(100% - 32px));
+    background: #18181b;
+    border: 1px solid #2f2f35;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.5);
+    padding: 24px;
 }
 
 #cookiePopup h2 {
-    font-size: 2rem;
-    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
 }
 
 #cookiePopup p {
-    color: #d8dee9;
+    color: #adadb8;
+    font-size: 15px;
     line-height: 1.6;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 button {
     border: none;
-    border-radius: 999px;
-    padding: 14px 34px;
-    font-size: 1rem;
-    font-weight: bold;
-    color: white;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-    transition: .25s;
-    box-shadow: 0 10px 25px rgba(59,130,246,.35);
+    transition: .2s;
 }
 
-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(139,92,246,.5);
+.secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid #53535f;
 }
 
-button:active {
-    transform: scale(.98);
+.secondary:hover {
+    background: #26262c;
+}
+
+.primary {
+    background: #9146FF;
+    color: white;
+}
+
+.primary:hover {
+    background: #772ce8;
 }
 
 #videoContainer {
@@ -105,24 +110,28 @@ video {
 <div id="background"></div>
 
 <div id="cookiePopup">
-    <h2>🍪 Cookie Consent</h2>
+    <h2>Cookies on S2oqu</h2>
+
     <p>
-        We use cookies to improve your browsing experience and enhance site
-        performance.
+        We use cookies to improve your experience, remember your preferences,
+        and help keep the site running smoothly. By clicking
+        <strong>Accept</strong>, you agree to our use of cookies.
     </p>
-    <button id="acceptButton">Accept Cookies</button>
+
+    <div class="buttons">
+        <button class="secondary">Cookie Settings</button>
+        <button class="primary" id="acceptButton">Accept</button>
+    </div>
 </div>
 
 <div id="videoContainer">
     <video id="video" playsinline>
         <source src="video.mp4" type="video/mp4">
-        Your browser does not support HTML5 video.
     </video>
 </div>
 
 <audio id="audio">
     <source src="audio.mp3" type="audio/mpeg">
-    Your browser does not support HTML5 audio.
 </audio>
 
 <script>
@@ -139,13 +148,13 @@ acceptButton.addEventListener("click", async () => {
     try {
         await video.play();
     } catch (error) {
-        console.error("Video could not play:", error);
+        console.error(error);
     }
 
     try {
         await audio.play();
     } catch (error) {
-        console.error("Audio could not play:", error);
+        console.error(error);
     }
 });
 </script>
